@@ -4,3 +4,5 @@ dist/
 *.log
 .data/
 coverage/
+release/
+apps/api/dist-bundle/

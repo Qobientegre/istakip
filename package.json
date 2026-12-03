@@ -9,7 +9,8 @@
     "dev:admin": "npm run dev -w @istakip/admin",
     "build": "npm run build -w @istakip/admin && npm run build -w @istakip/api",
     "test": "npm test -w @istakip/api",
-    "typecheck": "npm run typecheck --workspaces --if-present"
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "paket:windows": "bash scripts/paket-windows.sh"
   },
   "engines": { "node": ">=22" }
 }

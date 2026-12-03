@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
@@ -18,6 +18,8 @@ const migrationsFolder = findMigrations();
 export interface DbHandle {
   db: Db;
   close(): Promise<void>;
+  /** Yalnızca gömülü veritabanında: tüm veri klasörünün sıkıştırılmış (tar.gz) kopyası. */
+  dump?: () => Promise<Uint8Array>;
 }
 
 /** DATABASE_URL varsa PostgreSQL'e, yoksa gömülü PGlite'a bağlanır ve şemayı günceller. */
@@ -35,8 +37,13 @@ export async function openDatabase(opts: { url?: string; pgliteDir?: string | nu
   const { PGlite } = await import("@electric-sql/pglite");
   const { drizzle } = await import("drizzle-orm/pglite");
   const { migrate } = await import("drizzle-orm/pglite/migrator");
+  if (opts.pgliteDir) mkdirSync(path.dirname(path.resolve(opts.pgliteDir)), { recursive: true });
   const client = opts.pgliteDir ? new PGlite(opts.pgliteDir) : new PGlite();
   const db = drizzle(client, { schema });
   await migrate(db, { migrationsFolder: folder });
-  return { db: db as unknown as Db, close: () => client.close() };
+  return {
+    db: db as unknown as Db,
+    close: () => client.close(),
+    dump: async () => new Uint8Array(await (await client.dumpDataDir("gzip")).arrayBuffer()),
+  };
 }
