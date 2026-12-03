@@ -1,0 +1,15 @@
+{
+  "name": "istakip",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Üretim İş Takip Sistemi – sunucu (API), web yönetim paneli ve mobil uygulama",
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "dev:api": "npm run dev -w @istakip/api",
+    "dev:admin": "npm run dev -w @istakip/admin",
+    "build": "npm run build -w @istakip/admin && npm run build -w @istakip/api",
+    "test": "npm test -w @istakip/api",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "engines": { "node": ">=22" }
+}
