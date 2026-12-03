@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
@@ -5,7 +6,14 @@ import * as schema from "./schema.js";
 
 export type Db = PgDatabase<PgQueryResultHKT, typeof schema>;
 
-const migrationsFolder = path.resolve(path.dirname(fileURLToPath(import.meta.url)), process.env.MIGRATIONS_DIR ?? "../../drizzle");
+/** Kaynak koddan (src/db) veya derlenmiş paketten (dist) çalışırken migrasyon klasörünü bulur. */
+function findMigrations() {
+  if (process.env.MIGRATIONS_DIR) return path.resolve(process.env.MIGRATIONS_DIR);
+  const here = path.dirname(fileURLToPath(import.meta.url));
+  const candidates = [path.resolve(here, "../../drizzle"), path.resolve(here, "../drizzle")];
+  return candidates.find(c => existsSync(path.join(c, "meta"))) ?? candidates[0]!;
+}
+const migrationsFolder = findMigrations();
 
 export interface DbHandle {
   db: Db;
