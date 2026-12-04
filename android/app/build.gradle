@@ -1,0 +1,29 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.sakra.istakip'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.sakra.istakip'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '2.0.0'
+        // İsteğe bağlı: varsayılan sunucu adresi (boş bırakılırsa ilk açılışta sorulur)
+        buildConfigField 'String', 'VARSAYILAN_ADRES', '""'
+    }
+    buildFeatures { buildConfig true }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

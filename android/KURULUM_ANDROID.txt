@@ -1,0 +1,30 @@
+ÜRETİM İŞ TAKİP v2 — ANDROID UYGULAMASI (APK)
+============================================
+Uygulama, Drive veya Windows sürümünün adresini telefonda tam ekran açan hafif bir kabuktur.
+Veriler telefonda tutulmaz; her şey sunucudadır. Aynı APK iki sürümle de çalışır.
+
+APK'NIN DERLENMESİ
+  APK, GitHub üzerinde otomatik derlenir (.github\workflows\android-apk.yml).
+  Derleme bittiğinde GitHub deposunun "Releases" bölümünde  Uretim_Is_Takip.apk  dosyası görünür.
+
+TELEFONA KURULUM
+  1. Telefonda Releases sayfasını açın ve Uretim_Is_Takip.apk dosyasını indirin.
+  2. İndirilen dosyaya dokunun. "Bilinmeyen kaynaklardan yüklemeye izin verilmiyor" derse:
+       "Ayarlar" → "Bu kaynaktan izin ver" anahtarını açın → geri dönün → "Yükle".
+  3. Play Protect uyarısı çıkarsa: "Daha fazla ayrıntı" → "Yine de yükle".
+     (Uygulama Play Store'dan gelmediği için bu uyarı normaldir.)
+  4. "İş Takip" uygulamasını açın. İlk açılışta sunucu adresi sorulur:
+       Drive sürümü  : https://script.google.com/macros/s/……/exec
+       Windows sürümü: http://192.168.x.x:8790   (telefon fabrika Wi-Fi'ına bağlı olmalı)
+  5. Kendi e-posta adresiniz ve şifrenizle giriş yapın.
+
+KULLANIM
+  • Geri tuşu: önceki sayfa. Ana sayfadayken geri tuşu menü açar: Sayfayı yenile / Sunucu adresini değiştir / Çık.
+  • Yedek indirme ve Excel çıktısı gibi dosya indirme işlemleri bilgisayardan yapılmalıdır.
+
+APK OLMADAN
+  Telefonda Chrome ile adresi açın → sağ üst menü (⋮) → "Ana ekrana ekle". Uygulama gibi simgeden açılır.
+
+NOT
+  Bu APK geliştirici imzasıyla imzalanır. Yeni bir sürüm yüklerken "uygulama yüklenmedi" hatası alırsanız
+  eski uygulamayı kaldırıp yenisini yükleyin.
